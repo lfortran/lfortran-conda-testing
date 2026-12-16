@@ -393,9 +393,11 @@ jobs:
         with:
           micromamba-version: '2.0.4-0'
           environment-file: environment.yml
+          # fpm 0.14 fixes a thread race that corrupts fpm 0.13's parallel-build
+          # output and commands (fortran-lang/fpm#1381)
           create-args: >-
             lfortran=${{ env.LFORTRAN_VERSION }}
-            fpm=0.13.0
+            fpm=0.14.0
 
       - name: Remove GFortran (Linux)
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
@@ -508,9 +510,11 @@ jobs:
         with:
           micromamba-version: '2.0.4-0'
           environment-file: environment.yml
+          # fpm 0.14 fixes a thread race that corrupts fpm 0.13's parallel-build
+          # output and commands (fortran-lang/fpm#1381)
           create-args: >-
             lfortran=${{ env.LFORTRAN_VERSION }}
-            fpm=0.13.0
+            fpm=0.14.0
 
       - name: Remove GFortran (Linux)
         if: ${{ startsWith(matrix.os, 'ubuntu') }}
@@ -601,9 +605,11 @@ jobs:
         with:
           micromamba-version: '2.0.4-0'
           environment-file: environment.yml
+          # fpm 0.14 fixes a thread race that corrupts fpm 0.13's parallel-build
+          # output and commands (fortran-lang/fpm#1381)
           create-args: >-
             lfortran=${{ env.LFORTRAN_VERSION }}
-            fpm=0.13.0
+            fpm=0.14.0
             pkg-config
             clangxx
 
